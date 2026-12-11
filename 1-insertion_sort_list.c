@@ -15,22 +15,24 @@ void insertion_sort_list(listint_t **list)
 
 	if (list == NULL || *list == NULL)
 		return;
-	node = *list;
-	while ((*node)->next != NULL)
+	node = (*list)->next;
+	while (node != NULL)
 	{
-		if ((*list)->next->n < (*list)->n)
+		while (node->prev != NULL && node->n < node->prev->n)
 		{
-			tmp = (*list)->next->next;
-			(*list)->next->next = *list;
-			(*list)->next->prev = (*list)->prev;
-			(*list)->prev = tmp->prev;
-			(*list)->next = tmp;
-			tmp->prev = *list;
-			*list = (*list)->next;
-
-
-
-
+			tmp = node->prev;
+			node->prev = node->prev->prev;
+			if (node->prev == NULL)
+				(*list) = node;
+			else
+				node->prev->next = node;
+			tmp->next = node->next;
+			node->next = tmp;
+			tmp->prev = node;
+			if (tmp->next != NULL)
+				tmp->next->prev = tmp;
+			print_list(*list);
 		}
+		node = node->next;
 	}
 }
