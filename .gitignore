@@ -1,0 +1,28 @@
+# Fichiers de test (la correction utilise ses propres main.c)
+*-main.c
+main.c
+
+# Fichiers fournis par Holberton (compilés par la correction)
+print_array.c
+print_list.c
+
+# Exécutables compilés
+bubble
+insertion
+select
+quick
+shell
+cocktail
+counting
+merge
+heap
+radix
+bitonic
+a.out
+*.o
+
+# Fichiers temporaires des éditeurs (vim, emacs)
+*.swp
+*.swo
+*~
+\#*\#
