@@ -10,25 +10,29 @@
  */
 void selection_sort(int *array, size_t size)
 {
-	int min;
-	int j;
+	size_t min;
+	size_t j;
+	int tmp;
 	size_t i = 0;
 
 	if (array == NULL || size < 2)
 		return;
 	while (i < size - 1)
 	{
-		min = array[i];
+		min = i;
 		j = i;
-		while (min < (int)size - 1)
+		while (j < size)
 		{
-			if (array[j] > array[j + 1])
-			{
-				min = array[j + 1];
-				array[j] = array[j + 1];
-				j++;
-			}
+			if (array[j] < array[min])
+				min = j;
 			j++;
+		}
+		if (array[min] != array[i])
+		{
+			tmp = array[i];
+			array[i] = array[min];
+			array[min] = tmp;
+			print_array(array, size);
 		}
 		i++;
 	}
