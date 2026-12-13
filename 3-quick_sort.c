@@ -49,7 +49,7 @@ int lomuto(int *array, int start, int end, size_t size)
 		}
 		j++;
 	}
-	if (i + 1 != end)
+	if (array[i + 1] != array[end])
 	{
 		tmp = array[i + 1];
 		array[i + 1] = array[end];
